@@ -1,0 +1,236 @@
+\documentclass[10pt, xcolor=x11names,compress]{beamer}
+\usepackage{tabulary}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{biblatex}
+\usepackage[spanish, mexico]{babel}
+% Start custom color definition
+\definecolor{gnuhealth}{RGB}{21,110,182}
+% End custom color definition
+
+\usecolortheme{spruce}
+\useoutertheme{infolines}
+\usefonttheme[onlymath]{serif}
+\setbeamertemplate{headline}[default]
+\setbeamertemplate{navigation symbols}{}
+\mode<beamer>{\setbeamertemplate{blocks}[rounded]}
+\setbeamercovered{transparent}
+\setbeamercolor{block body}{use=structure, fg=gnuhealth, bg=gnuhealth!20}
+\setbeamercolor{block title}{use=structure, fg=gray!20, bg=gnuhealth}
+\setbeamercolor{itemize item}{fg=black}
+\setbeamercolor{itemize subitem}{fg=gray}
+\setbeamercolor{itemize subsubitem}{fg=black!20}
+
+% Start custom palette
+\setbeamercolor{palette primary}{fg=gnuhealth,bg=gray!15}
+\setbeamercolor{palette secondary}{fg=gnuhealth,bg=gnuhealth!15}
+\setbeamercolor{palette tertiary}{fg=gnuhealth!10,bg=gnuhealth}
+\setbeamercolor{structure}{fg=gnuhealth}
+\setbeamercolor{frametitle}{bg=gnuhealth!10}
+% End custom palette
+
+% Start commands to omit miniframes inclusion of section pages
+\makeatletter
+\let\beamer@writeslidentry@miniframeson=\beamer@writeslidentry%
+\def\beamer@writeslidentry@miniframesoff{%
+  \expandafter\beamer@ifempty\expandafter{\beamer@framestartpage}{}% does not happen normally
+  {%else
+    % removed \addtocontents commands
+    \clearpage\beamer@notesactions%
+  }
+}
+\newcommand*{\miniframeson}{\let\beamer@writeslidentry=\beamer@writeslidentry@miniframeson}
+\newcommand*{\miniframesoff}{\let\beamer@writeslidentry=\beamer@writeslidentry@miniframesoff}
+\makeatother
+
+% End commands to omit miniframes inclusion of section pages
+
+
+% Start presentation section pages
+\AtBeginSection[]{
+    {
+      \miniframesoff
+      \setbeamercolor{background canvas}{bg=gnuhealth}
+      \begin{frame}[plain]
+      \vfill
+      \centering
+        \usebeamerfont{title}\color{gnuhealth!10}{ \insertsectionhead}\par
+      \vfill
+      \end{frame}
+      \miniframeson
+    }
+}
+% End presentation section pages
+
+% Start config miniframes, header and footer
+\makeatletter\setbeamertemplate{footline}
+{  
+\leavevmode%  
+\hbox{%  
+\begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%    
+\usebeamerfont{author in head/foot}
+\insertshortauthor%~~\beamer@ifempty{\insertshortinstitute}{}
+ \end{beamercolorbox}%  
+ \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{institute in head/foot}%    
+ \usebeamerfont{title in head/foot}\insertshortinstitute  
+ \end{beamercolorbox}%  
+ \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%    
+ \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{4em}
+ \insertframenumber{} / \inserttotalframenumber\hspace*{2ex}   
+ \end{beamercolorbox}}%  
+ \vskip0pt%
+ }
+\makeatother 
+\useoutertheme[footline=empty, subsection=false]{miniframes}
+% End config miniframes, header and footer
+
+% Start presentation metadata
+\author[DM-6213]{Carlos Cao C.I. 28.655.925 \\
+César Carios C.I. 30.136.117 \\
+Miguel Ciavato C.I. 30.541.929}
+\title{Global Video Game Sales \& Ratings}
+\subtitle{Metodolog\'ia CRISP-DM}
+\institute[\textsl{Miner\'ia de Datos}]{
+    6213 - Miner\'ia de Datos \\ \color{black!40} Facultad de ciencias \\ Universidad Central de Venezuela
+    \medskip
+}
+\date{\today}
+\bibliography{reference}
+% End presentation metadata
+
+% Start util snippets
+% Having placed a \begin{frame}[label=Rocky] you can use \hyperlink{Rocky}{\beamergotobutton{go}} to put a button to get you there
+
+% Insert image:
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=0.3\textwidth]{Figure1.jpg}
+%     \caption{His name is Rocky}
+%     \label{fig:enter-label}
+% \end{figure}
+
+% End util snippets
+
+\begin{document}
+
+% Start titlepage
+\begin{frame}[plain]
+\centering
+\includegraphics[width=0.12\textwidth]{logos/universidad.png}
+\hspace{0.71\textwidth}
+\includegraphics[width=0.12\textwidth]{logos/facultad.jpg}
+\vspace{0.10\textwidth}
+\titlepage
+\end{frame}
+% End titlepage
+
+
+% Start Table of content
+\setbeamertemplate{section in toc}[circle]
+\begin{frame}
+\frametitle{Contenido}
+\begin{columns}[c]
+\column{.5\textwidth}
+\setlength{\parskip}{2ex}
+ \tableofcontents
+\column{.45\textwidth}
+
+\color{black!40}\emph{
+"Notoriamente no hay clasificación del universo que no sea arbitraria y conjetural."\footnote{El idioma analítico de John Wilkins - Jorge Luis Borges}
+}\\~
+\color{black}
+
+\end{columns}
+\end{frame}
+% End Table of content
+
+% Start body of the presentation
+\section{Fase 1: Comprensi\'on del Negocio}
+\begin{frame}{El Problema y Objetivo}
+  \begin{itemize}
+     \item \textbf{El Problema:} Desarrollar un videojuego cuesta millones de dólares. Evaluar la rentabilidad antes o justo después de su lanzamiento es vital para estudios y publicadores.
+     \vspace{1em}
+     \item \textbf{El Objetivo:} Predecir las \textbf{Ventas Globales} (\texttt{Global\_Sales}) o clasificar si un juego será un `\'Exito Comercial'' (ej. +1M millones de copias) basándose en factores como su g\'enero, enfoque (historia vs. jugabilidad) y las puntuaciones de los cr\'iticos.
+  \end{itemize}
+\end{frame}
+
+\section{Fase 2: Comprensi\'on de los Datos}
+\begin{frame}{An\'alisis Exploratorio de los Datos (EDA)}
+  El conjunto de datos cuenta con \textbf{6894 registros} y \textbf{18 columnas} combinando datos continuos y categ\'oricos.
+  \vspace{1em}
+  \begin{itemize}
+      \item \textbf{Correlaciones:} Evaluar si a mayor \texttt{Critic\_Score} o \texttt{User\_Score} hay realmente mayores \texttt{Global\_Sales}.
+      \begin{itemize}
+          \item \textit{Visualizaci\'on:} Mapa de calor o gr\'aficos de dispersi\'on.
+      \end{itemize}
+      \vspace{0.5em}
+      \item \textbf{An\'alisis por Categor\'ia:} Determinar qu\'e \texttt{Genre} (Acci\'on, RPG, Deportes) o \texttt{Rating} (E, M) vende m\'as en promedio.
+      \begin{itemize}
+          \item \textit{Visualizaci\'on:} Gr\'aficos de barras ordenados.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\section{Fase 3: Preparaci\'on de los Datos}
+\begin{frame}{Limpieza y Transformaci\'on}
+  \begin{itemize}
+      \item \textbf{Valores Nulos Extremos:} Las columnas \texttt{Story Focus}, \texttt{Gameplay Focus} y \texttt{Series} contienen muchos NaN. Se transformar\'an a variables binarias (0 si es nulo, 1 si tiene 'x').
+      \item \textbf{Imputaci\'on de Datos:} Las columnas \texttt{Rating} (68 nulos) y \texttt{Developer} (4 nulos) se imputar\'an usando la moda o eliminando dichas filas.
+      \item \textbf{Conversi\'on de Tipos:} \texttt{Year\_of\_Release} se transformar\'a de decimal (Float) a entero (Integer).
+      \item \textbf{Codificaci\'on (Encoding):} Variables categ\'oricas como \texttt{Genre} y \texttt{Rating} se transformar\'an a num\'ericas mediante \textit{One-Hot Encoding}.
+  \end{itemize}
+\end{frame}
+
+\section{Fase 4: Modelado}
+\begin{frame}{Rutas de Modelado}
+  \begin{block}{Ruta Predictiva (Regresi\'on)}
+    Utilizar algoritmos como \textbf{Random Forest Regressor} o \textbf{Gradient Boosting} para predecir el valor exacto de \texttt{Global\_Sales}. Predictoras: \texttt{Critic\_Score}, \texttt{User\_Score}, \texttt{Genre}, y variables binarias.
+  \end{block}
+  \vspace{0.5em}
+  \begin{block}{Ruta Descriptiva (Clustering)}
+    Utilizar \textbf{K-Means} para agrupar juegos seg\'un calificaciones obtenidas, permitiendo descubrir grupos como `Gemas Ocultas'' o `Juegos Sobrevalorados''.
+  \end{block}
+\end{frame}
+
+\section{Fase 5: Evaluaci\'on}
+\begin{frame}{M\'etricas y Traducción al Negocio}
+  \begin{itemize}
+      \item \textbf{Evaluaci\'on T\'ecnica:} Para predicci\'on, se mostrar\'an m\'etricas como el Error Cuadr\'atico Medio (\textbf{RMSE}) y el coeficiente de determinaci\'on ($R^2$).
+      \vspace{1em}
+      \item \textbf{Valor para el Negocio:} Traducir las m\'etricas al contexto real: \\
+      \begin{center}
+          \textit{``Nuestro modelo predice las ventas con un margen de error de X millones de copias, lo cual es manejable y aceptable para la industria.''}
+      \end{center}
+  \end{itemize}
+\end{frame}
+
+\section{Fase 6: Despliegue}
+\begin{frame}{Entregables}
+  \begin{enumerate}
+      \item \textbf{Video de presentaci\'on} (25 minutos) detallando las fases anteriores.
+      \vspace{0.5em}
+      \item \textbf{Repositorio de C\'odigo} (ej. GitHub) incluyendo todo el script en Python debidamente documentado.
+      \vspace{0.5em}
+      \item \textbf{Archivo comprimido} con estas l\'aminas creadas en \LaTeX.
+  \end{enumerate}
+\end{frame}
+%-----
+\begin{frame}{Referencias}
+\noindent\printbibliography
+\end{frame}
+
+\begin{frame}
+ \begin{center}
+		{\Huge ¡Gracias!}\\
+		\bigskip\bigskip % Vertical whitespace
+		
+		{\LARGE dm-25.ucv.ai}
+		
+	\end{center}
+\end{frame}
+
+\end{document}
